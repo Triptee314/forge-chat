@@ -1,0 +1,17 @@
+server:
+  port: 8085
+
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://127.0.0.1:5444/chat}
+    username: ${DB_USER:forge}
+    password: ${DB_PASSWORD:forge}
+  jackson:
+    property-naming-strategy: SNAKE_CASE   # same style as the gateway: member_id, not memberId
+
+forge:
+  identity-addr: ${IDENTITY_ADDR:127.0.0.1:9001}
+  tracker-addr: ${TRACKER_ADDR:127.0.0.1:9002}
+  nats-url: ${NATS_URL:nats://127.0.0.1:4222}
+  allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173}
+  key-cache: ${KEY_CACHE:keycache.json}
