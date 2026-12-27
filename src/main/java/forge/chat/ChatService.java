@@ -72,9 +72,10 @@ public class ChatService {
         if (!PROJECT_KEY.matcher(key).matches()) throw new ApiException(400, "A project key looks like CHK");
         UUID room = findOne("SELECT id FROM channels WHERE kind = 'PROJECT' AND name = ?", key);
         if (room == null) throw new ApiException(404, "Project room not found");
-        if (!isMember(c.id(), room)) {
-            if (!c.admin()) throw new ApiException(404, "Project room not found");
-            join(room, c.id(), "");   // admins may enter any project room
+               if (!isMember(c.id(), room)) {
+            boolean agentMayPost = c.bot() && c.scopes().contains("chat:post");   // only the standup agent's token has this scope
+            if (!c.admin() && !agentMayPost) throw new ApiException(404, "Project room not found");
+            join(room, c.id(), "");
         }
         return new Views.ChannelRef(room, "PROJECT", key);
     }
